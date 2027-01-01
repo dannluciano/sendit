@@ -85,7 +85,7 @@
               <span class="tag"><a href="{% url 'core:home' %}">Todas</a></span>
               {% for tag in tags %}
                 {% cycle 'is-primary' 'is-link' 'is-info' 'is-warning' 'is-danger' as color silent %}
-                <a class="is-inline" href="{% url 'core:home' %}?tag={{ tag }}"><span class="tag {{ color }} is-light">{{ tag }}</span></a>
+                <a class="is-inline" href="{% url 'core:home' %}?tag={{ tag.slug }}"><span class="tag {{ color }} is-light">{{ tag }}</span></a>
               {% endfor %}
             </div>
             <div id="search">

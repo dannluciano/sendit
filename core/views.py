@@ -87,7 +87,7 @@ def home(request):
     if "tag" in request.GET:
         tag = request.GET.get("tag")
         if tag != "all":
-            questions = questions.filter(tags__tag__icontains=tag)
+            questions = questions.filter(tags__slug=tag)
 
     questions = questions.order_by("xp")[:10]
 
@@ -142,7 +142,7 @@ def completed_issues(request):
     if "tag" in request.GET:
         tag = request.GET.get("tag")
         if tag != "all":
-            questions = questions.filter(tags__tag__icontains=tag)
+            questions = questions.filter(tags__slug=tag)
 
     questions = questions.order_by("-id")
 

@@ -72,7 +72,7 @@
               <span class="tag"><a href="{% url 'core:completed-question' %}">Todas</a></span>
               {% for tag in tags %}
                 {% cycle 'is-primary' 'is-link' 'is-info' 'is-warning' 'is-danger' as color silent %}
-                <a href="{% url 'core:completed-question' %}?tag={{ tag }}"><span class="tag {{ color }} is-light">{{ tag }}</span></a>
+                <a href="{% url 'core:completed-question' %}?tag={{ tag.slug }}"><span class="tag {{ color }} is-light">{{ tag }}</span></a>
               {% endfor %}
             </div>
           </div>
