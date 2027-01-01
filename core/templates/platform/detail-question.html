@@ -9,6 +9,11 @@
   <div class="container">
     <section class="box">
       <h1 class="title has-text-centered">{{ question.title }}</h1>
+      <div class="tags is-justify-content-center">
+        {% for tag in question.tags.all %}
+          <small class="tag is-dark">{{ tag.tag }}</small>
+        {% endfor %}
+      </div>
       <div class="content">{{ question.statement|safe|escape }}</div>
       <br />
       {% if question.sample_input or question.sample_output %}
