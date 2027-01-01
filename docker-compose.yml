@@ -27,7 +27,7 @@ services:
       retries: 3
 
   minio:
-    image: minio/minio
+    image: pgsty/silo
     restart: always
     command: server /data --console-address ":9001"
     ports:
@@ -40,7 +40,7 @@ services:
       - minio-data:/data
 
   minio-init:
-    image: minio/mc
+    image: pgsty/mc
     depends_on:
       - minio
     entrypoint: >
